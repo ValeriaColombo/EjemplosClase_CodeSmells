@@ -92,7 +92,7 @@ GameObject:
   - component: {fileID: 802710745701782109}
   - component: {fileID: 2141111761231813642}
   m_Layer: 0
-  m_Name: finish
+  m_Name: FINISH
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

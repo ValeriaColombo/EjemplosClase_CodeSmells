@@ -1,44 +1,26 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum TerrainType
+public static class MapBuilder
 {
-    START = 0,
-    GRASS,
-    TREE,
-    FINISH
-}
-
-public class MapBuilder
-{
-    public static int GridWidth = 3;
-    public static int GridHeight = 4;
-    public static float ObstacleProbability = .2f;
-    public static Vector2Int StartPosition = Vector2Int.zero;
-
-    public virtual Vector2Int GetStartPosition()
-    {
-        return StartPosition;
-    }
-
-    public virtual List<List<TerrainType>> GenerateMap()
+    public static List<List<TerrainType>> GenerateMap(int gridWidth, int gridHeight, float obstacleProbability, Vector2Int startPosition)
     {
         var map = new List<List<TerrainType>>();
 
-        for (var width = 0; width < GridWidth; width++)
+        for (var width = 0; width < gridWidth; width++)
         {
             var row = new List<TerrainType>();
-            for (var height = 0; height < GridHeight; height++)
+            for (var height = 0; height < gridHeight; height++)
             {
-                if(Random.Range(0f, 1f) <= ObstacleProbability)
+                if(Random.Range(0f, 1f) <= obstacleProbability)
                     row.Add(TerrainType.TREE);
                 else
                     row.Add(TerrainType.GRASS);
             }
             map.Add(row);
         }
-        map[StartPosition.x][StartPosition.y] = TerrainType.START;
-        map[GridWidth-1][GridHeight-1] = TerrainType.FINISH;
+        map[startPosition.x][startPosition.y] = TerrainType.START;
+        map[gridWidth-1][gridHeight-1] = TerrainType.FINISH;
             
         return map;
     }

@@ -132,7 +132,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 159470906}
-  - component: {fileID: 159470907}
+  - component: {fileID: 159470908}
   m_Layer: 0
   m_Name: GameplayArea
   m_TagString: Untagged
@@ -156,7 +156,7 @@ Transform:
   - {fileID: 2938056019294661235}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &159470907
+--- !u!114 &159470908
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -165,16 +165,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 159470904}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 337e6b4620530c740aa3b9bf10c4c00c, type: 3}
+  m_Script: {fileID: 11500000, guid: adba93177332cb44890c480532feaeff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gridCellSize: 0.48
-  terrainPrefabs:
-  - {fileID: 9026987944133878630, guid: f8ba8c38efe77415e9d02c4a04edb1a4, type: 3}
-  - {fileID: 3337749285637055757, guid: 01904e16a02d643feb9fc3f6b8f4fe37, type: 3}
-  - {fileID: 3464264463548744627, guid: 2a7ce022dd89b4a2abad1f22008ed8e2, type: 3}
-  - {fileID: 4217737486099431880, guid: 1004020e985b244aebc82007ac08f6ab, type: 3}
-  player: {fileID: 1009653034}
+  mapConfigs: {fileID: 11400000, guid: c703d704bfc0153499a6415795474a43, type: 2}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -577,7 +571,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 257696947894178602, guid: da09c82dfda7443c0aef9b5577175c03,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2938056019294661236}
   m_SourcePrefab: {fileID: 100100000, guid: da09c82dfda7443c0aef9b5577175c03, type: 3}
 --- !u!4 &2938056019294661235 stripped
 Transform:
@@ -585,6 +583,20 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 2938056019294661234}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2938056019294661236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1009653034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 337e6b4620530c740aa3b9bf10c4c00c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mapView: {fileID: 159470908}
+  speed: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

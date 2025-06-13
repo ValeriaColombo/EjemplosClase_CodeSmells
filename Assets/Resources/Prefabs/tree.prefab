@@ -92,7 +92,7 @@ GameObject:
   - component: {fileID: 3037016520697219099}
   - component: {fileID: 7045927219314386536}
   m_Layer: 0
-  m_Name: tree
+  m_Name: TREE
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
