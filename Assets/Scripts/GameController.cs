@@ -20,68 +20,64 @@ public class GameController : MonoBehaviour
         InitializeMap(map, characterPosition);
     }
 
+
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.LeftArrow))
         {
-            var posibleNewPosition = new Vector2Int(characterPosition.x - 1, characterPosition.y);
-            if (posibleNewPosition.x >= 0 && map[posibleNewPosition.y][posibleNewPosition.x] != TerrainType.TREE)
-            {
-                characterPosition = posibleNewPosition;
-
-                GameObject gridCell = grid[characterPosition.y][characterPosition.x];
-                player.transform.SetParent(gridCell.transform);
-                player.transform.localPosition = Vector3.zero;
-
-                if (map[characterPosition.y][characterPosition.x] == TerrainType.FINISH)
-                    Debug.Log("YOU WIN!!!");
-            }
+            MoveCharacter(-1, 0);
         }
         else if (Input.GetKeyDown(KeyCode.RightArrow))
         {
-            var posibleNewPosition = new Vector2Int(characterPosition.x + 1, characterPosition.y);
-            if (posibleNewPosition.x < map[posibleNewPosition.y].Count && map[posibleNewPosition.y][posibleNewPosition.x] != TerrainType.TREE)
-            {
-                characterPosition = posibleNewPosition;
-
-                GameObject gridCell = grid[characterPosition.y][characterPosition.x];
-                player.transform.SetParent(gridCell.transform);
-                player.transform.localPosition = Vector3.zero;
-
-                if (map[characterPosition.y][characterPosition.x] == TerrainType.FINISH)
-                    Debug.Log("YOU WIN!!!");
-            }
+            MoveCharacter(1, 0);
         }
         else if (Input.GetKeyDown(KeyCode.UpArrow))
         {
-            var posibleNewPosition = new Vector2Int(characterPosition.x, characterPosition.y + 1);
-            if (posibleNewPosition.y < map.Count && map[posibleNewPosition.y][posibleNewPosition.x] != TerrainType.TREE)
-           {
-                characterPosition = posibleNewPosition;
-
-                GameObject gridCell = grid[characterPosition.y][characterPosition.x];
-                player.transform.SetParent(gridCell.transform);
-                player.transform.localPosition = Vector3.zero;
-
-                if (map[characterPosition.y][characterPosition.x] == TerrainType.FINISH)
-                    Debug.Log("YOU WIN!!!");
-            }
+            MoveCharacter(0, 1);
         }
         else if (Input.GetKeyDown(KeyCode.DownArrow))
         {
-            var posibleNewPosition = new Vector2Int(characterPosition.x, characterPosition.y - 1);
-            if (posibleNewPosition.y >= 0 && map[posibleNewPosition.y][posibleNewPosition.x] != TerrainType.TREE)
-           {
-                characterPosition = posibleNewPosition;
-
-                GameObject gridCell = grid[characterPosition.y][characterPosition.x];
-                player.transform.SetParent(gridCell.transform);
-                player.transform.localPosition = Vector3.zero;
-
-                if (map[characterPosition.y][characterPosition.x] == TerrainType.FINISH)
-                    Debug.Log("YOU WIN!!!");
-            }
+            MoveCharacter(0, -1);
         }
+    }
+
+    private void MoveCharacter(int movx, int movy)
+    {
+        var posibleNewPosition = GetPosibleNewPosition(movx, movy);
+        if (CheckIsValidPosition(posibleNewPosition))
+        {
+            MoveCharacter(posibleNewPosition);
+            CheckWinCondition();
+        }
+    }
+
+    private Vector2Int GetPosibleNewPosition(int movx, int movy)
+    {
+        return new Vector2Int(characterPosition.x + movx, characterPosition.y + movy);
+    }
+
+    private bool CheckIsValidPosition(Vector2Int position)
+    {
+        return position.x >= 0 &&
+            position.x < map[position.y].Count &&
+            position.y < map.Count &&
+            position.y >= 0 &&
+        map[position.y][position.x] != TerrainType.TREE;
+    }
+
+    private void MoveCharacter(Vector2Int newPosition)
+    {
+        characterPosition = newPosition;
+
+        GameObject gridCell = grid[characterPosition.y][characterPosition.x];
+        player.transform.SetParent(gridCell.transform);
+        player.transform.localPosition = Vector3.zero;
+    }
+
+    private void CheckWinCondition()
+    {
+        if (map[characterPosition.y][characterPosition.x] == TerrainType.FINISH)
+            Debug.Log("YOU WIN!!!");
     }
 
     public void InitializeMap(List<List<TerrainType>> map, Vector2Int characterPosition)
